@@ -70,6 +70,10 @@ do
 	esac
 
 	validate_unique "archs" "$archs"
+	cat - >>"debian/control.interlock-up" <<EOL
+ linux-headers-${src_abi}-${flavour} (>= @VERSION@) [${archs}],
+EOL
+
 	for arch in $archs
 	do
 		case " $build_archs " in
