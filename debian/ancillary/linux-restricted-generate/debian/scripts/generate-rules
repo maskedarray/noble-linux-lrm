@@ -71,7 +71,7 @@ do
 
 	validate_unique "archs" "$archs"
 	cat - >>"debian/control.interlock-up" <<EOL
- linux-headers-${src_abi}-${flavour} (>= @VERSION@) [${archs}],
+ linux-headers-${src_abi}-${flavour} (>= ${src_main_version}) [${archs}],
 EOL
 
 	for arch in $archs
