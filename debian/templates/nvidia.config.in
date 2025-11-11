@@ -1,0 +1,26 @@
+#!/bin/sh
+set -e
+
+# Must load the confmodule for our template to be installed correctly.
+. /usr/share/debconf/confmodule
+
+db_version 2.0
+
+if [ "configure" = "$1" -o "reconfigure" = "$1" ]; then
+	# Load the current value if it is specified.
+	latelink=
+	[ -f /etc/default/linux-modules-nvidia ] && . /etc/default/linux-modules-nvidia
+	case "$latelink" in
+	true|false|'')	;;
+	*)		echo "linux-modules-nvidia: latelink specifier invalid, ignored" 1>&2
+			latelink=''
+			;;
+	esac
+	if [ "$latelink" != '' ]; then
+		db_set linux/nvidia/latelink "$latelink"
+	fi
+	db_input low linux/nvidia/latelink || [ "$?" = "30" ]
+	db_go
+fi
+
+exit 0

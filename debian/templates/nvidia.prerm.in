@@ -1,0 +1,19 @@
+#! /bin/sh
+set -e
+
+version=@abiname@@localversion@
+
+bits=/lib/modules/$version/kernel/nvidia-@nvidia-ver@/bits
+
+if [ "$1" != remove ]; then
+    exit 0
+fi
+
+# Clear out the build image before we lose the ability to do so.
+(
+	cd "$bits" || exit 1
+	echo "linux-image-nvidia-$version: removing .ko files"
+	/bin/sh ./CLEAN
+)
+
+exit 0

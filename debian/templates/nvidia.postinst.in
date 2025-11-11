@@ -1,0 +1,81 @@
+#!/bin/sh
+set -e
+
+version=@abiname@@localversion@
+image_path=/boot/@image-stem@-$version
+
+bits=/lib/modules/$version/kernel/nvidia-@nvidia-ver@/bits
+
+if [ "$1" != configure ]; then
+    exit 0
+fi
+
+ubiquity_live() {
+    if [ -n "${UBIQUITY_FRONTEND}" ] && ! systemd-detect-virt --chroot; then
+        return 0
+    else
+        return 1
+    fi
+}
+# Must load the confmodule for our template to be installed correctly.
+if ! ubiquity_live; then
+    . /usr/share/debconf/confmodule
+fi
+
+conf=/etc/default/linux-modules-nvidia
+latelink=''
+[ -f "$conf" ] && . "$conf"
+case "$latelink" in
+true|false|'')  ;;
+*)              echo "linux-modules-nvidia: latelink specifier invalid, ignored" 1>&2
+		latelink=''
+		;;
+esac
+
+mkdir -p /usr/lib/linux
+if ubiquity_live; then
+    RET=false
+else
+    db_get linux/nvidia/latelink
+fi
+# If the value is changed write it back.
+if [ "$RET" != "$latelink" ]; then
+	if [ ! -f "$conf" ]; then
+		cat - >"$conf" <<EOM
+# If you change this file run one of the commands produced by the command below
+# to pull existing installed packages into compliance:
+
+# dpkg -l 'linux-modules-nvidia-*' | awk '/-[0-9][0-9]*\.[0-9][0-9]*\./ {print("sudo dpkg-reconfigure " \$2);}'
+
+latelink=$RET
+EOM
+	else
+		sed -i -e "s/latelink=.*/latelink=$RET/" "$conf"
+	fi
+fi
+
+# Apply the new state.
+if [ "$RET" = 'true' ]; then
+	(
+		cd "$bits" || exit 1
+		echo "linux-image-nvidia-$version: constructing .ko files"
+		/bin/sh ./BUILD
+	)
+else
+	(
+		cd "$bits" || exit 1
+		echo "linux-image-nvidia-$version: removing .ko files"
+		/bin/sh ./CLEAN
+	)
+fi
+
+depmod -a -F /boot/System.map-$version $version || true
+if [ -d /etc/kernel/postinst.d ]; then
+    cat - >/usr/lib/linux/triggers/$version <<EOF
+DEB_MAINT_PARAMS="$*" run-parts --report --exit-on-error --arg=$version \
+	    --arg="$image_path" /etc/kernel/postinst.d
+EOF
+    dpkg-trigger --no-await linux-update-$version
+fi
+
+exit 0

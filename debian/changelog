@@ -1,0 +1,5 @@
+linux-restricted-modules-aws-6.17 (6.17.0-1003.3~24.04.0) noble; urgency=medium
+
+  * Initial entry
+
+ -- Magali Lemes <magali.lemes@canonical.com>  Tue, 11 Nov 2025 16:24:21 -0300

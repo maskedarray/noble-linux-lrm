@@ -1,0 +1,19 @@
+Source: @SRCPKGNAME@
+Section: utils
+Priority: optional
+Maintainer: Canonical Kernel Team <kernel-team@lists.ubuntu.com>
+Build-Depends:
+ debhelper (>= 9),
+Build-Depends-Arch:
+ cpio,
+ curl,
+ dkms,
+ gawk,
+ @BUILD-INTERLOCK@
+ lsb-release,
+ python3,
+ python3-apt,
+XSC-Ubuntu-Nvidia-Dependencies:
+ @BUILT-USING@
+Standards-Version: 3.9.4
+Vcs-Git: git://git.launchpad.net/~canonical-kernel/ubuntu/+source/linux-restricted-modules-aws/+git/@SERIES@

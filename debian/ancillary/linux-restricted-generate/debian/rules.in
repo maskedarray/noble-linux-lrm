@@ -1,0 +1,26 @@
+##export DH_VERBOSE := 1
+
+arch = $(shell dpkg-architecture -qDEB_HOST_ARCH)
+
+test::
+	echo "$(src_version) $(src_main_version)"
+
+clean::
+	rm -rf rm -rf $(dkms_dir)
+	rm -f debian/scripts/fix-filenames
+	dh_clean
+
+%:
+	dh $@
+
+custom_top=debian/custom
+custom_dir=$(custom_top)/$(src_version)
+custom_tar=$(src_package)_$(src_version)_$(arch).tar.gz
+custom-upload:
+	install -d $(custom_dir)/control
+	{ echo "tarball"; echo "signed-only"; } >$(custom_dir)/control/options
+	cd $(custom_top) && tar czvf ../../../$(custom_tar) .
+	dpkg-distaddfile $(custom_tar) raw-signing -
+
+override_dh_auto_install: nvidia-$(arch) custom-upload
+	dh_install

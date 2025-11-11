@@ -1,0 +1,7 @@
+# force "dpkg-source -I -i" behavior
+diff-ignore
+tar-ignore
+tar-ignore debian/control.d
+tar-ignore debian/rules.gen
+tar-ignore debian/control.interlock-up
+tar-ignore debian/control.built-using
