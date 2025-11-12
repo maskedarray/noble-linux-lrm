@@ -1,3 +1,14 @@
+linux-restricted-modules-aws-6.17 (6.17.0-1004.4~24.04.1+1) noble; urgency=medium
+
+  * Miscellaneous Ubuntu changes
+    - [Packaging] aws-6.17: Update Vcs-Git
+
+  * Miscellaneous upstream changes
+    - debian/scripts/generate-rules: add header dependencies
+    - debian/scripts/generate-rules: use ${src_main_version} instead of @VERSION@
+
+ -- Magali Lemes <magali.lemes@canonical.com>  Wed, 12 Nov 2025 19:56:18 -0300
+
 linux-restricted-modules-aws-6.17 (6.17.0-1004.4~24.04.1) noble; urgency=medium
 
   * Main version: 6.17.0-1004.4~24.04.1
