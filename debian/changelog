@@ -1,3 +1,12 @@
+linux-restricted-modules-aws-6.17 (6.17.0-1005.5~24.04.2) noble; urgency=medium
+
+  * Main version: 6.17.0-1005.5~24.04.2
+
+  * Packaging resync (LP: #1786013)
+    - [Packaging] debian/tracking-bug -- resync from main package
+
+ -- Magali Lemes <magali.lemes@canonical.com>  Wed, 03 Dec 2025 16:11:14 -0300
+
 linux-restricted-modules-aws-6.17 (6.17.0-1005.5~24.04.1) noble; urgency=medium
 
   * Main version: 6.17.0-1005.5~24.04.1
